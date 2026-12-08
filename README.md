@@ -55,6 +55,7 @@ SSH_HARDENING_2026/
 │   ├── 00-hardening.conf       # acesso, limites, forwarding, log
 │   └── 10-crypto.conf          # algoritmos (OpenSSH >= 8.5)
 ├── scripts/
+│   ├── nova-chave-vps.sh       # gera chave Ed25519 (c/ passphrase) e instala a pública no servidor
 │   ├── apply-hardening.sh      # aplica com backup, sshd -t e rollback
 │   └── audit-ssh.sh            # audita a config EFETIVA (sshd -T) — texto ou JSON
 ├── fail2ban/jail.d/sshd.local  # modo aggressive + ban progressivo + recidive
@@ -84,6 +85,9 @@ sudo usermod -aG ssh-users $USER
 # 1. Clonar
 git clone https://github.com/s3mPr1linux/SSH_HARDENING_2026.git
 cd SSH_HARDENING_2026
+
+# 1b. (opcional) Gerar a chave de acesso e instalá-la no servidor
+./scripts/nova-chave-vps.sh -n vps0 -H usuario@HOST -p PORTA
 
 # 2. Simular
 sudo ./scripts/apply-hardening.sh --dry-run
