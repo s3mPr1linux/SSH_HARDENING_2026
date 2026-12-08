@@ -69,6 +69,7 @@ SSH_HARDENING_2026/
 │   ├── 04-monitoramento-deteccao.md
 │   ├── 05-rollback.md
 │   ├── 06-crowdsec.md
+│   ├── 07-acesso-chaves-e-usuarios.md   # gerar/importar chave, instalar, desligar senha, novos usuários (incl. Windows)
 │   └── CHECKLIST.md
 ```
 
